@@ -1,0 +1,141 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Offline Curriculum Generator</title>
+    <style>
+        :root {
+            --primary-color: #2980b9;
+            --primary-hover: #1c5980;
+            --text-dark: #2c3e50;
+            --bg-light: #f4f6f7;
+            --radius: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), #6dd5fa);
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover { background-color: var(--primary-hover); }
+
+        .output {
+            margin-top: 30px;
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: inherit;
+        }
+
+        #currentTime {
+            text-align: center;
+            display: block;
+            margin-top: 10px;
+            font-size: 0.85em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎓 Curriculum Generator</h1>
+    
+    <form method="POST">
+        <div class="form-group">
+            <input type="text" name="skill" placeholder="Skill (e.g., Data Science)" aria-label="Skill" required>
+        </div>
+        <div class="form-group">
+            <select name="level" aria-label="Difficulty Level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <input type="number" name="semesters" placeholder="Number of Semesters" min="1" aria-label="Semesters" required>
+        </div>
+        <div class="form-group">
+            <input type="number" name="weekly_hours" placeholder="Weekly Hours" min="1" aria-label="Weekly Hours" required>
+        </div>
+        <div class="form-group">
+            <input type="text" name="industry" placeholder="Industry Focus (e.g., Finance)" aria-label="Industry" required>
+        </div>
+        <button type="submit">Generate Curriculum</button>
+    </form>
+
+    {% if result %}
+    <div class="output">
+        <h2>Generated Curriculum</h2>
+        <pre>{{ result }}</pre>
+    </div>
+    {% endif %}
+
+    <time id="currentTime"></time>
+</div>
+
+<script>
+    const timeDisplay = document.getElementById('currentTime');
+    function updateTime() {
+        timeDisplay.textContent = new Date().toUTCString();
+    }
+    // Update immediately and then every second
+    updateTime();
+    setInterval(updateTime, 1000);
+</script>
+</body>
+</html>
